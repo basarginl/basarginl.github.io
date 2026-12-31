@@ -1,0 +1,44 @@
+/* ——— конструктор открытки: слева стол, справа опись всего, что можно менять ——— */
+.otk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(430px,41vw,780px));margin-top:calc(-1*(var(--m) + 26px))}
+.otk[hidden]{display:none}
+.stol{position:sticky;top:0;height:100svh;background:#eae9e8;overflow:clip;touch-action:none;-webkit-user-select:none;user-select:none}
+.stol canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stol .ruki{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:1em;flex-wrap:wrap;padding-inline:var(--g)}
+.stol .ruki button{position:relative;padding:4px 0}.stol .ruki button::after{content:"";position:absolute;inset:-8px -6px}
+.stol.over::before{content:"";position:absolute;inset:12px;border:1px dashed var(--ink);z-index:3;pointer-events:none}
+.stol .mashtab{position:absolute;right:14px;top:50%;width:36px;height:190px;translate:0 -50%;display:grid;place-items:center}.stol .mashtab input{width:180px;rotate:-90deg;cursor:ns-resize}
+
+.pult{padding:calc(var(--m) + 44px) var(--g) 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:clamp(20px,2vw,34px)}
+.pult [aria-pressed=true]>span,.stol [aria-pressed=true]>span{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:.18em}
+@media(hover:hover){.pult .sp button:hover{color:var(--red)}}
+/* композиции: живые, с вашим словом и снимком */
+.komp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:center}
+.komp button{position:relative;display:block;aspect-ratio:var(--a,.71);outline-offset:3px;box-shadow:0 0 0 .5px #17151a40}.komp canvas{display:block;width:100%;height:100%}
+.komp [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+@media(hover:hover){.komp button:not([aria-pressed=true]):hover{box-shadow:0 0 0 1px var(--ink)}}
+.slova{display:grid;gap:0}.slova textarea,.pole :is(input[type=text],textarea){display:block;width:100%;font:clamp(34px,3.4vw,66px)/.95 var(--t);letter-spacing:-.005em;text-transform:none;border:0;border-bottom:.5px solid var(--ink);background:none;color:inherit;padding:4px 0 8px;border-radius:0;resize:none;outline-offset:-1px}
+.slova .two,.pole :is(input[type=text],textarea){font-size:clamp(18px,1.55vw,30px);line-height:1.02;padding:8px 0}
+.slova textarea:focus,.pole :is(input,textarea):focus{outline:0;box-shadow:0 1.5px 0 var(--ink)}
+.otk ::placeholder{color:var(--ink);opacity:.34}.net{color:var(--red);padding-top:8px}
+/* опись: слева название, справа что выбрать */
+.op{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(13px,1.25vw,22px) var(--g);margin:0;align-items:baseline}
+.op dt{grid-column:1/4}.op dd{grid-column:4/13;min-width:0}.op dd.tz+dd,.op dd+dd{margin-top:calc(clamp(13px,1.25vw,22px)*-.6)}
+.sp{display:flex;flex-wrap:wrap;gap:0 .5em}.sp button,.sp label{position:relative;padding:3px 0;cursor:pointer}.sp button:not(:last-child)::after{content:","}.sp label{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:.18em}
+.op label.pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}.op label.pl input{height:30px}
+.foto{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:6px}.foto button{position:relative;aspect-ratio:3/4;overflow:clip}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.gar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g)}.gar button{display:block;overflow:clip;white-space:nowrap;height:calc(var(--cap2)*1.42);letter-spacing:0;text-transform:none;line-height:calc(var(--cap2)*1.42);font-size:calc(var(--cap2)/var(--c));--cap2:clamp(12px,1.12vw,22px)}
+.gar [aria-pressed=true]{background:var(--ink);color:#fff;margin-inline:-5px;padding-inline:5px}@media(hover:hover){.gar button:not([aria-pressed=true]):hover{color:var(--red)}}
+.kras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-self:start}.kras button{position:relative;height:clamp(34px,2.9vw,54px);background:var(--p)}
+.kras i{position:absolute;left:50%;top:50%;width:13px;height:13px;border-radius:50%;background:var(--a);translate:-100% -50%}.kras i+i{background:var(--b);translate:0 -50%}.kras [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}.bw .kras{filter:grayscale(1)}
+.pole{display:grid;gap:0}
+.delo{position:sticky;bottom:0;background:#fff;margin-inline:calc(var(--g)*-1);padding:8px var(--g) 12px;display:flex;flex-wrap:wrap;gap:0 .9em;align-items:baseline;border-top:.5px solid var(--ink);z-index:4}
+.delo button{font:clamp(20px,1.75vw,34px)/1 var(--t);letter-spacing:-.005em;text-transform:lowercase;padding:6px 0;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:.14em}.delo button:disabled{opacity:.3}@media(hover:hover){.delo button:hover{text-decoration-color:transparent}}
+.delo .tz{flex-basis:100%;min-height:1.1em;padding-top:2px}
+@media(max-width:760px){
+  .otk{display:block;margin-top:0}.stol{height:min(54svh,128vw);z-index:12;top:0}
+  .stol .mashtab{right:4px;height:150px}.stol .mashtab input{width:140px}.stol .ruki{bottom:6px;font-size:14px}
+  .pult{padding-top:16px;gap:24px;background:#fff}.op{row-gap:20px}.op dt{grid-column:1/-1;margin-bottom:-10px}.op dd{grid-column:1/-1}
+  .komp{display:flex;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding:3px var(--g);scroll-snap-type:x proximity}.komp button{flex:0 0 76px;scroll-snap-align:center}
+  .foto{grid-template-columns:repeat(7,minmax(0,1fr))}.gar{grid-template-columns:repeat(2,minmax(0,1fr))}.gar button{--cap2:15px;height:30px;line-height:30px}.sp button,.sp label{padding:7px 0}.slova textarea{font-size:36px}.slova .two,.pole :is(input[type=text],textarea){font-size:19px}
+  .delo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px;padding-block:4px calc(4px + env(safe-area-inset-bottom))}.delo::-webkit-scrollbar{display:none}.delo button{font-size:21px;padding:10px 0;flex:none}.delo .tz{position:fixed;left:0;right:0;bottom:calc(50px + env(safe-area-inset-bottom));padding:5px var(--g);background:#fff;flex:none;min-height:0}.delo .tz:empty{display:none}
+}
