@@ -10,7 +10,7 @@ function near(els,f,k){var L=els.slice(),w=0;
  function q(){if(!w){w=1;requestAnimationFrame(look)}}
  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);look()}
 /* still pictures load in the background, six at a time and ahead of the films, always the nearest one next */
-function fill(){var L=$('img[loading=lazy]').filter(function(m){return !m.complete||!m.naturalWidth}),busy=0;
+function fill(){var L=$('img[loading=lazy]').filter(function(m){return (!m.complete||!m.naturalWidth)&&(m.offsetWidth||!m.closest('.cw,.cu'))}),busy=0;
  function next(){while(busy<6&&L.length){var h=innerHeight,n=0,d=1e9;L.forEach(function(m,x){var b=m.getBoundingClientRect(),v=b.top>=0?b.top:-b.bottom*2;v=b.bottom>0&&b.top<h?-1:v;if(v<d){d=v;n=x}});take(L.splice(n,1)[0])}}
  function take(m){busy++;var end=function(){if(m){m=0;busy--;next()}};m.addEventListener('load',end);m.addEventListener('error',end);m.fetchPriority='high';m.loading='eager';if(m.complete&&m.naturalWidth)end();else setTimeout(end,8000)}
  next()}

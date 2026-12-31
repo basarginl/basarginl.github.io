@@ -98,3 +98,7 @@ canvas.fall{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-inde
  .cvp{display:block;padding-top:56px}.cvp>*+*{margin-top:18px}.e{margin-bottom:22px;grid-template-columns:142px 1fr}
 }
 @media (prefers-reduced-motion:reduce){.hd>*{transition:none}}
+
+/* a cell with two pictures: the wide one on a computer, the upright one on a phone */
+.cu{display:none}
+@media (max-width:767px){.cw{display:none}.cu{display:block}}
