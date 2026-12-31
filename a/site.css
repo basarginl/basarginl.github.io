@@ -41,6 +41,8 @@ main{overflow-x:clip}
 @supports (height:round(up,1.5px,1px)){@media (min-width:768px){.hero,.row:not(.nat){height:round(up,min(100svh,66.7vw),1px)}.row.two{height:round(up,min(100svh,56.25vw),1px)}}.nat .c{aspect-ratio:auto;height:round(up,100vw/(var(--r)),1px)}}
 /* a pair of upright 4:5 pictures at their own height */
 @media (min-width:768px){.row.two.nat{height:62.5vw;height:round(up,62.5vw,1px)}.row.two.nat .c{aspect-ratio:auto;height:100%}}
+/* a gif across the whole wall */
+@media (min-width:768px){.tile.wd{height:56.25vw;height:round(up,56.25vw,1px)}}
 /* neighbours overlap by a pixel: heights in fractions of a pixel would let the white page show through as a hairline */
 .row,.hero{margin-right:-1px}.row{margin-bottom:-1px}.two>*+*{margin-left:-1px}
 .c,.gif,.tile{display:block}.tile .c,.gif,.go{position:absolute;inset:0}.nat .tile .c{position:relative}
