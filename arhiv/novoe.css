@@ -1,0 +1,97 @@
+/* ——— цвет и чб. Краску снимает слой сверху, буквы и вёрстка под ним не меняются.
+   Круг вокруг курсора показывает соседнюю версию, при переключении он растёт на весь экран ——— */
+@property --r{syntax:"<length>";inherits:true;initial-value:0px}
+.ck{isolation:isolate;--r:0px;--x:50%;--y:50%}
+.ck::after{content:"";position:absolute;inset:0;z-index:6;background:#808080;mix-blend-mode:saturation;pointer-events:none;display:none;
+  -webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 99.6%,transparent);mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 99.6%,transparent)}
+.bw .ck::after{-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 99.6%,#000);mask:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 99.6%,#000)}
+.bw .ck:not(.lens)::after{-webkit-mask:none;mask:none}
+.bw .ck::after,.flip .ck::after,.ck.lens::after{display:block}.flip.bw .ck::after{-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 99.6%,#000);mask:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 99.6%,#000)}
+.flip .ck{transition:--r 1.15s var(--spike)}
+.shot.ck,.tile.ck{isolation:isolate}.shot.ck:not(:has(img.on))::after{display:none!important}
+
+/* знак цвета: наполовину залитый круг. Один и тот же во всех местах */
+.cv{position:relative;display:inline-flex;align-items:center;gap:.55em;white-space:nowrap}
+.cv::before{content:"";width:1.02em;height:1.02em;border-radius:50%;border:1px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:rotate .9s var(--spike)}
+.bw .cv::before{rotate:180deg}.cv::after{content:"";position:absolute;inset:-11px -8px}
+.cv i{font-style:normal}.cv i+i,.bw .cv i:first-child{opacity:1}.cv [data-c]{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:.2em}
+.cv .a,.bw .cv .b{text-decoration:none}.bw .cv .a{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:.2em}.cv .b{text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:.2em}
+.lang .cv{padding:4px 0;margin-right:.9em}.lang .cv::before{display:block}.lang .cv span{display:none}
+/* картотека: тридцать корешков, раскрыт один. Всё движется медленно и на небольшой высоте */
+.karta{--h:clamp(260px,46svh,560px);margin:clamp(14px,1.5vw,24px) var(--g) 0}
+.kb{position:relative;display:grid;background:#fff;gap:3px;touch-action:pan-y;-webkit-user-select:none;user-select:none}.kr{display:flex;gap:3px;height:var(--h);overflow:clip}
+.kr a{position:relative;flex:0 0 auto;height:100%;overflow:clip;background:#f1f0ee;transition:opacity .5s}.kr a.off{opacity:.16}
+.kr img{transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+.kr img.nw{opacity:0}
+.kr img{position:absolute;left:50%;top:0;height:100%;width:calc(var(--h)*.75);max-width:none;transform:translateX(-50%);opacity:.9;pointer-events:none}
+.kf{position:relative;display:flex;justify-content:flex-end;padding-top:9px;min-height:26px}.kf a{position:absolute;left:0;top:9px;display:flex;gap:.9em;white-space:nowrap;padding:2px 0}.kf .cv{padding:2px 0}
+
+/* ——— курсор: приводочный крест печатника ——— */
+#cur{position:fixed;left:0;top:0;z-index:90;width:0;height:0;pointer-events:none;mix-blend-mode:difference;color:#fff;opacity:0;transition:opacity .25s}
+.cur #cur{opacity:1}.cur,.cur *{cursor:none!important}
+#cur i{position:absolute;display:block}
+#cur .h,#cur .v{background:currentColor;transition:transform .32s var(--spike)}
+#cur .h{width:27px;height:1px;left:-13px;top:0}#cur .v{height:27px;width:1px;top:-13px;left:0}
+#cur .o{left:0;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;border:1px solid currentColor;border-radius:50%;transition:transform .32s var(--spike),opacity .2s}
+#cur b{position:absolute;left:20px;top:12px;font:400 var(--m)/1 var(--o);letter-spacing:.055em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .2s}
+#cur[data-m=a] .o{transform:scale(2.15)}#cur[data-m=a] :is(.h,.v){transform:scale(.36)}
+#cur[data-m=t] .o{opacity:0}#cur[data-m=t] .h{transform:scaleX(.3)}#cur[data-m=t] .v{transform:scaleY(var(--tall,1.1))}
+#cur[data-m=r] .o{transform:scale(.6)}#cur[data-m=r] .h{transform:scaleX(1.8)}#cur[data-m=r] .v{transform:scaleY(.3)}
+#cur[data-m=l] .o{width:calc(var(--lr)*2);height:calc(var(--lr)*2);margin:calc(var(--lr)*-1) 0 0 calc(var(--lr)*-1)}
+#cur[data-m=p] :is(.h,.v){transform:scale(0)}#cur[data-m=p] .o{width:var(--pn);height:var(--pn);margin:calc(var(--pn)/-2) 0 0 calc(var(--pn)/-2)}
+#cur.lab b{opacity:1}#cur[data-m=l] b{left:calc(var(--lr)*.74 + 8px);top:calc(var(--lr)*.74 + 2px)}
+#cur.press .o{transform:scale(.8)}#cur[data-m=a].press .o{transform:scale(1.7)}
+
+/* ——— ход страницы: тонкая линия у левого края ——— */
+#hod{position:fixed;left:0;top:0;z-index:30;width:3px;height:100svh;background:#fff;mix-blend-mode:difference;transform-origin:0 0;transform:scaleY(0);pointer-events:none}
+
+/* ——— строка с живой шириной ——— */
+.proba{position:relative;margin-top:clamp(70px,8vw,130px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(5px,.55vw,10px);padding:0 var(--g) var(--g);height:clamp(210px,36vw,66svh);cursor:pointer}
+.proba div{display:flex;min-width:0;gap:clamp(3px,.42vw,8px);min-height:0}
+.proba :is(svg,i){display:block;height:100%;width:0;min-width:0;flex:1 1 0}
+
+/* ——— бегущая строка к открытке ——— */
+.tick{grid-column:1/-1;position:relative;display:block;overflow:clip;background:var(--p);height:clamp(46px,5.4vw,92px);border-block:1px solid var(--ink)}
+.tick span{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;white-space:nowrap;will-change:transform;text-transform:none;letter-spacing:0;font-size:calc(clamp(46px,5.4vw,92px)*.62)}
+.tick b{font-weight:400;padding-right:.55em}
+
+/* ——— всплывающая карточка ——— */
+#vsp{position:fixed;z-index:16;right:18px;bottom:56px;width:clamp(104px,8.6vw,150px);transform:translateY(calc(100% + 90px)) rotate(9deg);transition:transform .9s var(--spike),visibility 0s .9s;visibility:hidden}
+#vsp.up{transform:rotate(-3.5deg);visibility:visible;transition:transform .9s var(--spike)}
+#vsp a{display:block;position:relative;aspect-ratio:3/4}#vsp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}#vsp img.on{visibility:visible}
+#vsp .ks{position:absolute;inset:0;display:grid;place-items:center;overflow:clip;text-transform:none;letter-spacing:0;color:var(--ink);box-shadow:0 0 0 .5px #17151a55}#vsp .ks b{font-weight:400;white-space:pre;text-align:center;width:max-content}#vsp .hd2{display:block;aspect-ratio:auto;margin-top:5px;background:#fff;padding:3px 2px;text-align:center}#vsp button{position:absolute;right:-9px;top:-9px;z-index:7;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--ink)}
+#vsp button::before,#vsp button::after{content:"";position:absolute;left:6px;top:10.5px;width:10px;height:1px;background:var(--ink);rotate:45deg}#vsp button::after{rotate:-45deg}
+
+/* ——— лестница в указателе ——— */
+@media(min-width:761px){.rows .own{margin-left:calc(var(--k,0)*1px)}}
+
+/* ——— носители шрифта ——— */
+.nos{position:relative;margin-top:clamp(70px,9vw,140px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g);padding-inline:var(--g)}
+.lit{grid-column:1/6;grid-row:1;position:sticky;top:0;height:100svh;z-index:3;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.lit span{position:absolute;left:46%;top:50%;letter-spacing:0;text-transform:none;font-weight:400;white-space:nowrap;transform-origin:0 0}
+.nl{grid-column:5/13;grid-row:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(30px,4vw,70px) var(--g);align-items:start;padding-bottom:clamp(60px,9vw,150px)}
+.nl figure{margin:0}.nl .wide{grid-column:1/-1}.inv{margin-bottom:6px!important;font-feature-settings:"kern","lnum","tnum"!important}.inv b{font-weight:400}
+.nl .ck{position:relative;display:block;aspect-ratio:3/4;overflow:clip;background:#f1f0ee}.nl .wide .ck{aspect-ratio:auto}
+.nl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.94}.nl .wide img{position:static;height:auto;display:block}
+.nl .gif img{height:auto;aspect-ratio:3/calc(4*var(--n));bottom:auto;object-fit:fill;transform:translateY(calc(var(--k,0)/var(--n)*-100%))}
+.own-card a{background:var(--p)!important;display:grid!important;place-items:center;transition:transform .5s var(--spike)}.own-card span{display:block;width:max-content;letter-spacing:0;text-transform:none;text-align:center}.own-card span b{display:block;font-weight:400;white-space:nowrap}
+
+/* ——— начертания гармошкой ——— */
+.krug{margin-top:clamp(90px,10vw,180px);padding:0 var(--g)}.krug .hd{margin-bottom:clamp(14px,1.6vw,26px)}
+.dr-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--g);--kh:clamp(330px,34vw,62svh)}
+.dr-c{position:relative;grid-column:1/5;height:var(--kh);aspect-ratio:3/4;max-width:100%;overflow:clip;background:#f1f0ee;display:block}
+.dr-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.dr-c img.on{opacity:.9}
+.dr-d{position:relative;grid-column:5/13;height:var(--kh);overflow:clip}
+.dr-n{position:absolute;left:0;right:0;top:50%;height:0;letter-spacing:0;transition:opacity .35s}.dr-n::after{content:"";position:absolute;left:0;right:0;top:calc(var(--h)*-.5);height:var(--h)}
+.dr-n .tz{position:absolute;left:0;top:-.6em}.dr-n b{position:absolute;left:46px;white-space:nowrap;line-height:1;font-weight:400;text-transform:none}
+@media(hover:hover){.dr-n:hover{color:var(--red)}}
+
+@media(max-width:760px){
+  .lang [data-l][aria-pressed=true]{display:none}.lang .cv{margin-right:.35em}.karta{--h:min(60vw,31svh);margin:62px 0 0}.kf{padding-inline:var(--g)}.kf a{left:var(--g)}
+  .proba{height:70vw}
+  #vsp{right:12px;bottom:70px;width:96px}
+  .nos{grid-template-columns:minmax(0,1fr);margin-top:56px}.lit,.nl{grid-column:1}.lit{height:37svh;align-self:start}.lit span{left:16vw;top:26svh}
+  .nl{gap:26px 8px;padding-bottom:70px}.nl figure:not(.wide){grid-column:span 8!important}.nl figure:nth-child(3n+2):not(.wide),.nl figure:nth-child(3n):not(.wide){grid-column:span 4!important}
+  .dr-g{display:block}.dr-c{height:auto;width:46vw;margin:0 auto 18px}.dr-d{height:300px}.dr-n b{left:30px}
+}
+@media(prefers-reduced-motion:reduce){.flip .ck,#cur i,#vsp,.cv::before{transition:none}}
