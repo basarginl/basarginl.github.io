@@ -1,0 +1,96 @@
+/* leonbasargin.xyz, full-page version
+   --u = 1/1024 of the window: the same unit, sizes and three columns (16 / 349.33 / 682.67) as on the current site. On phones --u is fixed, so 10u = 15px. */
+@font-face{font-family:Site;font-style:normal;src:url(../fonts/r.woff2) format("woff2");size-adjust:98.5%;font-display:swap}
+@font-face{font-family:Site;font-style:italic;src:url(../fonts/i.woff2) format("woff2");size-adjust:98.5%;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{--u:calc(100vw/1024);--m:calc(16*var(--u));background:#fff;color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:#fff;color:#000;font-family:Site,"Times New Roman",serif;font-feature-settings:"onum";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+a,button{color:inherit;text-decoration:none;background:none;border:0;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+b{font-weight:400}
+/* type */
+.t10,.t10s,.t11s,.t8,.t8n,.t8s{line-height:calc(10*var(--u))}
+.t10{font-size:calc(10*var(--u));letter-spacing:calc(.2*var(--u))}
+.t10s{font-size:calc(10*var(--u));letter-spacing:calc(2.3*var(--u))}
+.t11s{font-size:calc(11*var(--u));letter-spacing:calc(2.3*var(--u))}
+.t8{font-size:calc(8*var(--u));letter-spacing:calc(.2*var(--u))}
+.t8n{font-size:calc(8*var(--u))}
+.t8s{font-size:calc(8*var(--u));letter-spacing:calc(2.3*var(--u))}
+.ds{width:calc(228*var(--u));max-width:100%;text-align:justify}
+/* white text in difference: black on white, white on black, its opposite on every picture */
+.hd>*,.tx,.cap,.scrib{color:#fff;mix-blend-mode:difference}
+/* mid tones cancel themselves out in difference: there the script sets plain white or plain black */
+.hd>.w,.cap.w{mix-blend-mode:normal}.hd>.k,.cap.k{mix-blend-mode:normal;color:#000}
+.hd a:hover,.hd a[aria-current],.hd button:hover,.hd button[aria-expanded=true],.tx a:hover,a:hover>.cap u,.fine a:hover,footer a:hover,.dl a:hover{text-decoration:underline;text-decoration-thickness:var(--u);text-underline-offset:calc(1.6*var(--u))}
+:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+/* header: four separate pieces, so that each one can find its own tone */
+.hd{display:contents}
+.hd>*{position:fixed;z-index:50;top:calc(20*var(--u));transition:translate .7s cubic-bezier(.83,0,.17,1)}
+.hd.off>*{translate:0 calc(-60*var(--u))}
+.bi{left:var(--m);width:calc(228*var(--u));text-align:justify}.hd>.bi{top:calc(51.8*var(--u));z-index:49;pointer-events:none}.hd.off>.bi,.hd.low>.bi{translate:0 calc(-120*var(--u))}
+.me{left:var(--m);width:calc(228.7*var(--u));text-align:justify}
+.pr{left:calc(349.33*var(--u))}.co{left:calc(682.67*var(--u))}
+.cv{right:calc(var(--m) - 2.3*var(--u))}
+.co p{position:absolute;left:0;top:calc(20*var(--u));width:max-content}
+main{overflow-x:clip}
+/* full-page pictures */
+.hero,.row{position:relative;overflow:hidden;height:min(100vh,66.7vw);height:min(100svh,66.7vw);background:#f3f3f1}
+.row{display:flex}.row>*{flex:1 1 0;min-width:0;position:relative;overflow:hidden}
+.nat{height:auto}.nat .c{aspect-ratio:var(--r)}
+/* a pair is as high as one full picture, so its halves stay close to square in every window */
+.two{height:min(100vh,56.25vw);height:min(100svh,56.25vw)}
+@supports (height:round(up,1.5px,1px)){@media (min-width:768px){.hero,.row:not(.nat){height:round(up,min(100svh,66.7vw),1px)}.row.two{height:round(up,min(100svh,56.25vw),1px)}}.nat .c{aspect-ratio:auto;height:round(up,100vw/(var(--r)),1px)}}
+/* neighbours overlap by a pixel: heights in fractions of a pixel would let the white page show through as a hairline */
+.row,.hero{margin-right:-1px}.row{margin-bottom:-1px}.two>*+*{margin-left:-1px}
+.c,.gif,.tile{display:block}.tile .c,.gif,.go{position:absolute;inset:0}.nat .tile .c{position:relative}
+.c img,.c video,.gif img{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:var(--p,50% 50%);display:block}
+.c.fit img,.c.fit video{object-fit:contain}
+.gu{display:none}.gif img{visibility:hidden}.gif img.on{visibility:visible}
+.cap{position:absolute;z-index:2;left:var(--m);bottom:calc(16*var(--u))}
+.hero,.tile,.next{isolation:isolate}
+/* text block: sits on white, then stays while the first picture comes up under it */
+.in{position:relative;isolation:isolate;background:#fff}.out .tx{position:relative}
+.ti{display:flex;align-items:baseline;gap:calc(8*var(--u));height:calc(10*var(--u));white-space:nowrap}
+.tx{position:sticky;top:0;z-index:3;padding:calc(20*var(--u)) var(--m) calc(44*var(--u));display:grid;grid-template-columns:repeat(3,1fr);column-gap:calc(8*var(--u));align-items:start;pointer-events:none}
+.tx a,.tx .so{pointer-events:auto}
+.li a,.li span{display:block;width:fit-content;white-space:nowrap}
+.li .h{margin-bottom:calc(17.5*var(--u))}
+.l3{display:grid;grid-template-columns:200fr 125fr;column-gap:calc(8*var(--u));row-gap:calc(23.6*var(--u))}.l3>:first-child{grid-row:1/3}
+.so{cursor:default}.so em{font-style:normal;visibility:hidden;margin-left:calc(8*var(--u))}.so:hover em{visibility:visible}
+/* scribble, end of the page */
+.scrib{position:fixed;z-index:40;right:calc(10*var(--u));bottom:calc(10*var(--u));width:calc(54*var(--u));height:calc(54*var(--u));overflow:hidden}
+.scrib i{display:block;width:400%;height:100%;background:url(scribble.webp) 0 0/100% 100% no-repeat;filter:invert(1);animation:scrib .667s steps(4,end) infinite}
+@keyframes scrib{to{transform:translateX(-100%)}}
+/* opening: the scribble plays in the middle of a white page for a second and a half */
+.load{display:none}
+.ld{overflow:hidden}.ld .load{display:block;position:fixed;inset:0;z-index:99;background:#fff}
+.load i{position:absolute;left:50%;top:50%;width:calc(60*var(--u));height:calc(60*var(--u));margin:calc(-30*var(--u)) 0 0 calc(-30*var(--u));overflow:hidden}
+.load i::before{content:"";display:block;width:400%;height:100%;background:url(scribble.webp) 0 0/100% 100% no-repeat;animation:scrib .667s steps(4,end) infinite}
+footer{position:relative;padding:0 var(--m) calc(14*var(--u));background:#fff;overflow:hidden}
+.bye{height:calc(112*var(--u))}
+footer .t10s{display:flex;gap:calc(20*var(--u))}footer>p{position:absolute;z-index:1;left:var(--m);bottom:calc(27*var(--u))}footer>.fine{bottom:calc(14*var(--u))}
+canvas.fall{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:4}
+/* cv */
+.cvp{padding:calc(51.8*var(--u)) var(--m) calc(30*var(--u));display:grid;grid-template-columns:repeat(3,1fr);column-gap:calc(8*var(--u))}
+.cvp .a{grid-column:2}.cvp .b{grid-column:3}.cvp .me2{margin:calc(44*var(--u)) 0 calc(18*var(--u))}
+.e{display:grid;grid-template-columns:calc(89*var(--u)) 1fr;margin-bottom:calc(34*var(--u))}
+.dl{margin-top:calc(6*var(--u))}
+@media (max-width:767px){
+ html{--u:1.5px;--m:10px}
+ .hd>*{top:14px}.hd.off>*{translate:0 -60px}.me{width:auto}.me span,.pr{display:none}.co{left:auto;right:52px}.cv{right:6.5px}
+ .co p{left:auto;right:-42px;top:26px;text-align:right}
+ .gw{display:none}.gu{display:block}
+ .hd>.bi{top:44px;width:auto;right:var(--m)}
+ .hd a,.hd button{padding:12px 0;margin:-12px 0}
+ .hero,.next{height:100vh;height:100svh}
+ .row:not(.next){height:auto}.row .c{aspect-ratio:var(--r)}.two{flex-direction:column}.two>*{flex:none;width:100%}
+ .tile .c{position:relative}.tile.bk{aspect-ratio:4/5}.tile.bk .c{position:absolute;aspect-ratio:auto;height:100%;width:100%}
+ .c.fit img,.c.fit video{object-fit:cover}
+ .next .gif{position:absolute}
+ .ti{height:15px}.tx{display:block;padding:14px 10px 40px}.tx>*+*{margin-top:18px}.ds{width:auto}
+ .case .tx{padding-top:14px}.home .tx{position:relative}
+ .li a{padding:0}.l3{display:block}.l3>*+*{margin-top:26px}.li .h{margin-bottom:14px}
+ .scrib{right:8px;bottom:8px;width:50px;height:50px}.load i{width:80px;height:80px;margin:-40px 0 0 -40px}.cap{bottom:14px}
+ .bye{height:150px}footer{padding-bottom:14px}footer>p,footer>.fine{position:static}footer>.t10s{margin-top:12px}.fine{margin-top:8px;padding-right:64px}
+ .cvp{display:block;padding-top:56px}.cvp>*+*{margin-top:18px}.e{margin-bottom:22px;grid-template-columns:142px 1fr}
+}
+@media (prefers-reduced-motion:reduce){.hd>*{transition:none}}
